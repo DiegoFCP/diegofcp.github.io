@@ -205,8 +205,8 @@ footer a{text-decoration:none;color:var(--ink2);padding:4px 2px;min-height:24px;
 footer a:hover{color:var(--ink)}
 
 /* Reveal */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
+.anim .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .reveal.in{opacity:1;transform:none}
 
 /* Responsive */
 @media (max-width:980px){
@@ -245,7 +245,7 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .js .reveal{opacity:1;transform:none}
+  .anim .reveal{opacity:1;transform:none}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -284,14 +284,14 @@ footer a:hover{color:var(--ink)}
         <h1 id="hero-title">Diego <span class="grad">Cortés Pinilla</span></h1>
         <p class="role">Software Developer Full Stack<br>Integraciones ERP, automatización de procesos e IA aplicada</p>
         <p class="lede">Conecto procesos de negocio con software en producción: portales e integraciones al ERP, automatización operativa con Python y un flujo diario con Claude, Cursor y MCP. Hoy soy el desarrollador de los proyectos internos del área TI en Neumachile.</p>
-        <div class="cta reveal">
+        <div class="cta">
           <a class="btn primary" href="mailto:diegocortes.pinilla@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contactar</a>
           <a class="btn" href="#proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Ver proyectos</a>
           <!-- TODO(Diego): subir el PDF del CV a assets/cv-diego-cortes-pinilla.pdf y cambiar este botón por un enlace con download. -->
           <button type="button" class="btn" disabled>Descargar CV</button>
         </div>
       </div>
-      <div class="code reveal" role="img" aria-label="Diagrama del flujo de trabajo: del proceso actual, a integración y automatización, hasta ERP en producción.">
+      <div class="code" role="img" aria-label="Diagrama del flujo de trabajo: del proceso actual, a integración y automatización, hasta ERP en producción.">
         <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i><span>flujo · proceso → producción</span></div>
         <ol class="flow-steps">
           <li><span class="n" aria-hidden="true">01</span><span><b>Proceso As-Is</b><small>Levantamiento con negocio</small></span></li>
@@ -459,7 +459,7 @@ footer a:hover{color:var(--ink)}
   <!-- CONTACTO -->
   <section id="contacto" aria-labelledby="t-contact">
     <div class="wrap">
-      <div class="contact reveal">
+      <div class="contact">
         <p class="kicker">06 · Contacto</p>
         <h2 id="t-contact">Conversemos</h2>
         <p>¿Tienes un portal, una integración con ERP o un proceso que quieras automatizar con IA? Escríbeme y te respondo a la brevedad.</p>
@@ -498,6 +498,7 @@ footer a:hover{color:var(--ink)}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();btn.focus()}});
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
+    document.documentElement.classList.add('anim');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
     els.forEach(function(el){io.observe(el)});
   } else els.forEach(function(el){el.classList.add('in')});
