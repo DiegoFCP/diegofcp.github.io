@@ -77,6 +77,8 @@ img,svg{display:block}
 .btn.primary{background:#fff;color:#0c0b0a;border-color:#fff}
 .btn.primary:hover{background:#f5ebe0;box-shadow:0 8px 30px -8px rgba(212,137,76,.55)}
 .btn.sm{height:36px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;background:rgba(255,255,255,.03);border-color:var(--line)}
+.nav ul button{display:block;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--ink2);font:500 14px/1.65 var(--sans);opacity:.5;cursor:not-allowed}
 
 /* Hero */
 .hero{position:relative;z-index:1;padding:96px 0 72px}
@@ -262,6 +264,7 @@ footer a:hover{color:var(--ink)}
         <li><a href="#habilidades">Habilidades</a></li>
         <li><a href="#educacion">Educación</a></li>
         <li><a href="#contacto">Contacto</a></li>
+        <li class="nav-cv"><button type="button" disabled>Descargar CV</button></li>
       </ul>
     </nav>
     <a class="btn sm nav-cta" href="mailto:diegocortes.pinilla@gmail.com">Contactar</a>
@@ -283,6 +286,8 @@ footer a:hover{color:var(--ink)}
         <div class="cta reveal">
           <a class="btn primary" href="mailto:diegocortes.pinilla@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contactar</a>
           <a class="btn" href="#proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Ver proyectos</a>
+          <!-- TODO(Diego): subir el PDF del CV a assets/cv-diego-cortes-pinilla.pdf y cambiar este botón por un enlace con download. -->
+          <button type="button" class="btn" disabled>Descargar CV</button>
         </div>
       </div>
       <div class="code reveal" role="img" aria-label="Diagrama del flujo de trabajo: del proceso actual, a integración y automatización, hasta ERP en producción.">
@@ -451,6 +456,7 @@ footer a:hover{color:var(--ink)}
         <p>¿Tienes un portal, una integración con ERP o un proceso que quieras automatizar con IA? Escríbeme y te respondo a la brevedad.</p>
         <div class="cta">
           <a class="btn primary" href="mailto:diegocortes.pinilla@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>diegocortes.pinilla@gmail.com</a>
+          <button type="button" class="btn" disabled>Descargar CV</button>
           <a class="btn" href="https://www.linkedin.com/in/diegocortes-informatico/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a class="btn" href="https://github.com/DiegoFCP" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
